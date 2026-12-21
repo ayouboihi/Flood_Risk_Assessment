@@ -757,7 +757,7 @@ plt.savefig("09c_model_comparison.png", dpi=150, bbox_inches='tight')
 print("✅ 09c_model_comparison.png saved")
 
 # 9d: Folium interactive map
-m_folium = folium.Map(location=[51.2, 10.4], zoom_start=6, tiles='CartoDB positron',
+m_folium = folium.Map(location=[51.2, 10.4], zoom_start=6, tiles=folium.TileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', attr='Tiles © Esri', name='Light gray (Esri)', max_zoom=20, max_native_zoom=16),
                        control_scale=True)
 heat_data = [[float(LAT_G[i,j]), float(LON_G[i,j]), float(risk_grid[i,j])]
              for i in range(0,100,3) for j in range(0,100,3)]
